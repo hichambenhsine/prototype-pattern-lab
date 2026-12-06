@@ -40,7 +40,8 @@ prototype-pattern-lab/
 │   │   ├── VmTemplate.java
 │   │   ├── FirewallRule.java
 │   │   ├── VolumeSpec.java
-│   │   └── AuditMetadata.java
+│   │   ├── AuditMetadata.java
+│   │   └── ModelValidation.java
 │   ├── registry/
 │   │   └── TemplateRegistry.java
 │   └── runner/
