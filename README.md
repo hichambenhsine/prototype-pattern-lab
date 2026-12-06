@@ -56,98 +56,35 @@ prototype-pattern-lab/
 
 ## Class Diagram
 
-The diagram below shows the `Prototype` realization on each model type, the composition between `VmTemplate` and its nested configuration objects, and the registry's role as the owner of baseline prototypes.
+The diagram below shows the classes and their relationships.
 
 ```mermaid
 classDiagram
     direction LR
 
-    class Prototype~T~ {
-        <<interface>>
-        +copy() T
-    }
-
-    class VmTemplate {
-        -String name
-        -String baseImage
-        -String instanceType
-        -List~String~ tags
-        -List~FirewallRule~ firewallRules
-        -List~VolumeSpec~ volumes
-        -AuditMetadata auditMetadata
-        +VmTemplate(name, baseImage, instanceType, tags, firewallRules, volumes, auditMetadata)
-        +copy() VmTemplate
-        +rename(String newName) void
-        +setInstanceType(String instanceType) void
-        +addTag(String tag) void
-        +addFirewallRule(FirewallRule rule) void
-        +addVolume(VolumeSpec volume) void
-        +recordRevision(String note, Instant timestamp) void
-        +getTotalStorageGb() int
-    }
-
-    class FirewallRule {
-        -String name
-        -String protocol
-        -int port
-        -String sourceCidr
-        -boolean enabled
-        +copy() FirewallRule
-        +setPort(int port) void
-        +setSourceCidr(String sourceCidr) void
-        +enable() void
-        +disable() void
-    }
-
-    class VolumeSpec {
-        -String name
-        -int sizeGb
-        -String mountPath
-        -String storageClass
-        -boolean encrypted
-        +copy() VolumeSpec
-        +resize(int newSizeGb) void
-        +setEncrypted(boolean encrypted) void
-    }
-
-    class AuditMetadata {
-        -String owner
-        -String changeTicket
-        -Instant createdAt
-        -Instant lastModifiedAt
-        -List~String~ revisionNotes
-        +copy() AuditMetadata
-        +assignChangeTicket(String changeTicket) void
-        +recordRevision(String note, Instant timestamp) void
-    }
-
-    class TemplateRegistry {
-        -Map~String,VmTemplate~ baselines
-        +TemplateRegistry()
-        +register(String name, VmTemplate baseline) void
-        +get(String name) VmTemplate
-        +contains(String name) boolean
-        +names() Set~String~
-        +size() int
-    }
-
-    class LabRunner {
-        +main(String[] args) void
-    }
+    class Prototype~T~
+    class VmTemplate
+    class FirewallRule
+    class VolumeSpec
+    class AuditMetadata
+    class TemplateRegistry
+    class LabRunner
 
     Prototype <|.. VmTemplate
     Prototype <|.. FirewallRule
     Prototype <|.. VolumeSpec
     Prototype <|.. AuditMetadata
 
-    VmTemplate *-- "0..*" FirewallRule : contains
-    VmTemplate *-- "0..*" VolumeSpec : mounts
-    VmTemplate *-- "1" AuditMetadata : tracks
+    VmTemplate *-- FirewallRule
+    VmTemplate *-- VolumeSpec
+    VmTemplate *-- AuditMetadata
 
-    TemplateRegistry o-- "3" VmTemplate : stores baselines
-    LabRunner ..> TemplateRegistry : creates and queries
-    LabRunner ..> VmTemplate : clones and customizes
+    TemplateRegistry o-- VmTemplate
+    LabRunner ..> TemplateRegistry
+    LabRunner ..> VmTemplate
 ```
+
+The detailed UML diagram, including fields, methods, multiplicities, and relationship labels, is available in [`docs/class-diagram.mmd`](docs/class-diagram.mmd).
 
 ## Build, Test, and Run
 
