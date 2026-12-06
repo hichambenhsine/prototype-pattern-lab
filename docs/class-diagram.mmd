@@ -70,10 +70,6 @@ classDiagram
         +size() int
     }
 
-    class LabRunner {
-        +main(String[] args) void
-    }
-
     Prototype <|.. VmTemplate
     Prototype <|.. FirewallRule
     Prototype <|.. VolumeSpec
@@ -84,5 +80,3 @@ classDiagram
     VmTemplate *-- "1" AuditMetadata : tracks
 
     TemplateRegistry o-- "3" VmTemplate : stores baselines
-    LabRunner ..> TemplateRegistry : creates and queries
-    LabRunner ..> VmTemplate : clones and customizes

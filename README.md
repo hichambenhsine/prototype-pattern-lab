@@ -56,7 +56,7 @@ prototype-pattern-lab/
 
 ## Class Diagram
 
-The diagram below shows the classes and their relationships.
+The diagram below shows the domain classes and their relationships.
 
 ```mermaid
 classDiagram
@@ -68,7 +68,6 @@ classDiagram
     class VolumeSpec
     class AuditMetadata
     class TemplateRegistry
-    class LabRunner
 
     Prototype <|.. VmTemplate
     Prototype <|.. FirewallRule
@@ -80,8 +79,6 @@ classDiagram
     VmTemplate *-- AuditMetadata
 
     TemplateRegistry o-- VmTemplate
-    LabRunner ..> TemplateRegistry
-    LabRunner ..> VmTemplate
 ```
 
 The detailed UML diagram, including fields, methods, multiplicities, and relationship labels, is available in [`docs/class-diagram.mmd`](docs/class-diagram.mmd).
