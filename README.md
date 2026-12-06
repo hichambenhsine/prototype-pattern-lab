@@ -32,6 +32,7 @@ Copying the lists but not their elements creates the same leak. The result is co
 prototype-pattern-lab/
 ├── pom.xml
 ├── README.md
+├── LICENSE
 ├── docs/
 │   └── class-diagram.mmd
 ├── src/main/java/org/glsid/prototypelab/
@@ -77,3 +78,7 @@ The demo prints the three registered baselines, clones `ubuntu-web`, customizes 
 ## Test Coverage
 
 `VmTemplateTest` verifies that copies are equal but independent, including nested firewall rules, volumes, and audit revision notes. It also checks that the constructor defensively copies mutable inputs. `TemplateRegistryTest` verifies default lookups, repeated independent clones, defensive registration, unknown-name handling, and name validation.
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE) for the full text.
